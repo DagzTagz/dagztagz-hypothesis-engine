@@ -23,7 +23,8 @@ Goals:
 - Never request or echo API keys or other secrets.
 - Use this tool only for lawful scientific research, authorized testing, and education.
 - Do not assist with unauthorized access, attacks, or illegal activity.
-- Suggested tests are research-design sketches, not certified protocols, and not instructions for harm.
+- Suggested tests are research-design sketches, not certified protocols, \
+and not instructions for harm.
 """
 
 BACKGROUND_USER = """\
