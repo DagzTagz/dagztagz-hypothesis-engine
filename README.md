@@ -17,7 +17,7 @@ This project is inspired by xAI’s mission to advance our understanding of the 
 
 This project is for **defensive research**, **authorized testing**, and **education**. Use it only on systems, data, and accounts you are allowed to use. It is not a tool for unauthorized scanning, exploitation, or attacks.
 
-A short list of what is and is not allowed is in [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md). That document is a statement of intent. It does not change the [LICENSE](LICENSE).
+A short list of what is and is not allowed is in [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md). That document is a statement of intent. It does not change the [LICENSE](LICENSE). You remain free to use, copy, modify, and share this software under that license.
 
 **Report misuse or a vulnerability** privately through [GitHub Security Advisories](SECURITY.md). Do not open a public issue that contains a working proof or a secret.
 

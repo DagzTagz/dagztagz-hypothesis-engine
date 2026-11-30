@@ -11,6 +11,10 @@ Versions follow [Semantic Versioning](https://semver.org/) while pre-1.0 (`0.x` 
 
 ## [Unreleased]
 
+### Docs
+
+- Added [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md), [DISCLAIMER.md](DISCLAIMER.md), [NOTICE](NOTICE), and an authorized-use section in the README. The system prompt and the live confirmation panel now state lawful, authorized scientific use. These are statements of intent, not a content filter. They do not change the Apache License 2.0, and you remain free to use the software under that license.
+
 ---
 
 ## [0.4.0] - 2026-11-25 - state-machine audit fixes

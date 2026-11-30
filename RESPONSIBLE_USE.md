@@ -6,6 +6,8 @@ This is **DagzTagz Hypothesis Engine**, part of the public DagzTagz tool suite. 
 
 This file is a statement of intent. It does not change the repository license. It is not a field-of-use restriction, and it does not make the license non-OSI.
 
+You remain free to use, copy, modify, and share this software under the repository's open-source license (MIT for Dagz-Scaffold, Apache License 2.0 for vesper-bind, vesper-runtime, and dagztagz-hypothesis-engine). The lists below describe intended use. They do not replace or narrow that license.
+
 ## What this software is for
 
 - Checking coding-agent work you are authorized to run (Dagz-Scaffold)
