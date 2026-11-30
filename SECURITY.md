@@ -190,6 +190,11 @@ Local audit privacy choices are described in [getting-started.md](getting-starte
 
 ---
 
+
+## Report misuse
+
+If you believe this software is being used to attack systems the operator is not authorized to use, or to produce harmful instructions, report it privately the same way you would report a vulnerability (Security Advisories, or the backup email above). Do not post a working proof, a private key, or a live credential in a public issue.
+
 ## Questions
 
 For non-sensitive questions about this policy, open a normal GitHub issue.  

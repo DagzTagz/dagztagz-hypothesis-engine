@@ -1,3 +1,5 @@
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Prompt templates for the single Phase 1 workflow.
 
 Prompts are kept in one place so contributors can improve them without
@@ -19,6 +21,9 @@ Goals:
 - In JSON strings, escape backslashes as \\\\ and double quotes as \\". Avoid raw \\
   sequences from LaTeX or file paths unless properly escaped.
 - Never request or echo API keys or other secrets.
+- Use this tool only for lawful scientific research, authorized testing, and education.
+- Do not assist with unauthorized access, attacks, or illegal activity.
+- Suggested tests are research-design sketches, not certified protocols, and not instructions for harm.
 """
 
 BACKGROUND_USER = """\
