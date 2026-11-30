@@ -279,3 +279,33 @@ def test_error_message_keeps_bracketed_text(monkeypatch, capsys):
     err = capsys.readouterr().err
     assert "x[audit]" in err
     assert "[red]" not in err
+
+
+def test_system_scientist_states_authorized_use():
+    from hypothesis_engine.prompts import SYSTEM_SCIENTIST
+
+    assert "authorized testing" in SYSTEM_SCIENTIST
+    assert "not certified protocols" in SYSTEM_SCIENTIST
+    assert "illegal activity" in SYSTEM_SCIENTIST
+
+
+def test_confirm_panel_includes_authorized_use():
+    from io import StringIO
+
+    from rich.console import Console
+
+    from hypothesis_engine.cli import _confirm_live
+
+    buf = StringIO()
+    console = Console(file=buf, force_terminal=True, record=True, width=90)
+    ok = _confirm_live(
+        console,
+        topic="photosynthesis efficiency",
+        n=1,
+        estimated=4,
+        assume_yes=True,
+    )
+    assert ok is True
+    text = console.export_text()
+    assert "Authorized use only" in text
+    assert "authorized testing" in text

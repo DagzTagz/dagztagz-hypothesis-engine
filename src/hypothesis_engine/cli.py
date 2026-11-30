@@ -1,3 +1,5 @@
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Command-line interface for the hypothesis engine."""
 
 from __future__ import annotations
@@ -431,6 +433,7 @@ def _confirm_live(
             "Uses [bold]your[/bold] XAI_API_KEY and [bold]your[/bold] xAI credits.\n"
             "DagzTagz Hypothesis Engine does not pay for usage.\n"
             f"{privacy_line}"
+            "Authorized use only: lawful scientific research, authorized testing, and education.\n"
             "Dry-run is free: [cyan]hypothesis-engine --dry-run \"…\"[/cyan]",
             title=f"Cost confirmation · v{__version__}",
             border_style="red",

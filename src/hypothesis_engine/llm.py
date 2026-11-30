@@ -1,3 +1,5 @@
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Thin wrapper around the xAI (Grok) OpenAI-compatible API."""
 
 from __future__ import annotations
