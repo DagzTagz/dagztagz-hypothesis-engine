@@ -92,7 +92,43 @@ fix: handle empty topic input in generator
 feat: add structured hypothesis JSON schema
 ```
 
-Optional but appreciated: **signed commits** (`git commit -S`) if you use GPG/SSH signing. Not required for first-time contributors.
+Every commit needs a DCO sign-off. See [Sign off your commits](#sign-off-your-commits) below.
+
+## Sign off your commits
+
+Every commit in a pull request must have a sign-off. This is required. An automatic check named `dco` runs on each pull request and fails if any commit in that pull request is missing one. The check looks only at the commits in the pull request, not at older history on `main`.
+
+A sign-off is one line at the end of the commit message:
+
+```text
+Signed-off-by: Your Name <your.email@example.com>
+```
+
+By adding it, you certify the Developer Certificate of Origin (DCO), a short statement that you wrote the change or otherwise have the right to submit it under this project's license. You can read it at https://developercertificate.org/.
+
+Add it when you commit. The `-s` option (a lowercase s) adds the sign-off:
+
+```bash
+git commit -s -m "docs: short description of the change"
+```
+
+Git uses the name and email from your git settings for that line. If you have not set them yet, run these once, with your own name and email:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+```
+
+If a commit is missing the sign-off:
+
+- On your most recent commit, run `git commit --amend -s --no-edit`. This adds the sign-off to that commit without changing its message.
+- On older commits in your branch, run `git rebase --signoff main`. This adds the sign-off to each of your commits since `main`.
+
+If you already pushed the branch, push again with `git push --force-with-lease`.
+
+### Cryptographic signatures (preferred, not required)
+
+A cryptographic signature is different from a sign-off. It is made with a GPG or SSH key, and GitHub shows it as a green **Verified** badge next to the commit. Cryptographically signed commits are preferred but not required. The `Signed-off-by` line above is still required either way. To set up signing, see GitHub's guide: [Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
 
 ### 4. Open the pull request
 

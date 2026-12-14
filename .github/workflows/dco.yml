@@ -1,0 +1,77 @@
+# Checks that every commit in a pull request has a DCO sign-off line:
+#   Signed-off-by: Your Name <your.email@example.com>
+# Only the pull request's own commits are checked. Older history on main is not.
+
+name: DCO sign-off
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    name: dco
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check Signed-off-by on each pull request commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          # A sign-off line: "Signed-off-by:" then a name, then an email in <...>.
+          pattern='^Signed-off-by:[[:space:]]+[^<>]+[[:space:]]+<[^<>[:space:]]+@[^<>[:space:]]+>[[:space:]]*$'
+
+          missing=0
+          checked=0
+          bad=""
+
+          # Commits reachable from the PR head but not from the PR base.
+          # --no-merges skips merge commits, such as "Merge branch 'main'".
+          for sha in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA"); do
+            checked=$((checked + 1))
+            if ! git log -1 --format=%B "$sha" | grep -Eq "$pattern"; then
+              missing=$((missing + 1))
+              bad="${bad}  $(git log -1 --format='%h %s' "$sha")"$'\n'
+            fi
+          done
+
+          if [ "$missing" -eq 0 ]; then
+            echo "OK: all $checked commit(s) in this pull request have a Signed-off-by line."
+            exit 0
+          fi
+
+          base_short=$(git rev-parse --short "$BASE_SHA")
+          echo "This pull request has $missing commit(s) without a Signed-off-by line:"
+          echo
+          printf '%s' "$bad"
+          echo 'Every commit needs a sign-off line at the end of its message:'
+          echo
+          echo '  Signed-off-by: Your Name <your.email@example.com>'
+          echo
+          echo 'How to fix it, from the top folder of your local copy of this branch:'
+          echo
+          echo '1. If only your most recent commit is missing it, run:'
+          echo
+          echo '     git commit --amend -s --no-edit'
+          echo
+          echo '2. If older commits are missing it too, run:'
+          echo
+          echo "     git rebase --signoff $base_short"
+          echo
+          echo "   ($base_short is the commit this pull request starts from.)"
+          echo
+          echo '3. If you already pushed the branch, push the fixed commits again:'
+          echo
+          echo '     git push --force-with-lease'
+          echo
+          echo "Tip: next time, commit with 'git commit -s' to add the sign-off right away."
+          exit 1

@@ -15,6 +15,9 @@ Versions follow [Semantic Versioning](https://semver.org/) while pre-1.0 (`0.x` 
 
 - Added [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md), [DISCLAIMER.md](DISCLAIMER.md), [NOTICE](NOTICE), and an authorized-use section in the README. The system prompt and the live confirmation panel now state lawful, authorized scientific use. These are statements of intent, not a content filter. They do not change the Apache License 2.0, and you remain free to use the software under that license.
 
+- Added a GitHub Actions check, `.github/workflows/dco.yml`, that fails a pull request if any of its commits is missing a DCO `Signed-off-by` line. It checks only the pull request's own commits and skips merge commits.
+- CONTRIBUTING.md now says the DCO sign-off is required on every commit and enforced by the `dco` check, and notes that cryptographically signed commits (GPG or SSH, shown as Verified on GitHub) are preferred but not required.
+
 ---
 
 ## [0.4.0] - 2026-11-25 - state-machine audit fixes
